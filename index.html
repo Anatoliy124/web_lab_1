@@ -3,58 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Закрой предмет — черновик</title>
+  <title>Закрой предмет — академическая помощь студентам</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="page">
-    <div class="top">
-      <h1>Закрой предмет</h1>
-      <p>Черновой макет магазина услуг</p>
-    </div>
-
-    <div class="block">
-      <h2>Каталог</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="card__title">Услуга 1</div>
-          <div class="card__price">15 000 ₽</div>
-          <button>Добавить</button>
-        </div>
-        <div class="card">
-          <div class="card__title">Услуга 2</div>
-          <div class="card__price">8 000 ₽</div>
-          <button>Добавить</button>
-        </div>
-        <div class="card">
-          <div class="card__title">Услуга 3</div>
-          <div class="card__price">55 000 ₽</div>
-          <button>Добавить</button>
-        </div>
+  <header class="site-header">
+    <div class="container header__inner">
+      <div class="brand">
+        <h1 class="logo">Закрой предмет</h1>
+        <p class="tagline">Закрываем долги, готовим к защите, сопровождаем до результата</p>
       </div>
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#cart">Корзина</a></li>
+          <li><a href="#about">О сервисе</a></li>
+        </ul>
+      </nav>
+      <button class="btn btn--primary" type="button" data-open-modal>Оформить заказ</button>
     </div>
+  </header>
 
-    <div class="block">
-      <h2>Корзина</h2>
-      <p>Пока пусто</p>
-    </div>
+  <main>
+    <section id="catalog" class="section catalog">
+      <div class="container">
+        <header class="section-header">
+          <h2>Каталог услуг</h2>
+          <p>Добавьте нужные услуги в корзину и оформите заказ в несколько шагов.</p>
+        </header>
+        <div class="product-grid" data-product-list></div>
+      </div>
+    </section>
 
-    <div class="block">
-      <h2>Оформление заказа</h2>
-      <form class="form">
-        <input type="text" placeholder="Имя">
-        <input type="text" placeholder="Фамилия">
-        <textarea rows="3" placeholder="Адрес доставки"></textarea>
-        <input type="tel" placeholder="Телефон">
-        <button type="submit">Создать заказ</button>
-      </form>
-    </div>
+    <section id="cart" class="section cart">
+      <div class="container">
+        <header class="section-header">
+          <h2>Корзина</h2>
+          <p>Управляйте составом заказа, изменяйте количество и контролируйте сумму.</p>
+        </header>
+        <article class="cart-card">
+          <ul class="cart-list" data-cart-list aria-live="polite"></ul>
+          <footer class="cart-summary">
+            <div class="summary-row">
+              <span>Услуг в корзине:</span>
+              <strong data-cart-count>0</strong>
+            </div>
+            <div class="summary-row summary-row--total">
+              <span>Итоговая сумма:</span>
+              <strong data-cart-total>0 ₽</strong>
+            </div>
+            <div class="cart-actions">
+              <button class="btn btn--primary" type="button" data-open-modal>Оформить заказ</button>
+              <button class="btn btn--ghost" type="button" data-clear-cart>Очистить корзину</button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
 
-    <div class="bottom">
-      <small>© 2025 Закрой предмет</small>
+    <section id="about" class="section about">
+      <div class="container about__inner">
+        <div>
+          <h2>Почему студенты выбирают нас</h2>
+          <p>
+            «Закрой предмет» — команда преподавателей и выпускников, которые помогают закрывать академические долги,
+            готовить дипломы и проходить практику. Мы работаем конфиденциально и сопровождаем клиента до результата.
+          </p>
+        </div>
+        <ul class="about-list">
+          <li>Персональный куратор и план работ</li>
+          <li>Эксперты по основным дисциплинам и вузам</li>
+          <li>Четкие сроки и контроль качества</li>
+          <li>Поддержка по телефону и в мессенджерах</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <small>© 2025 «Закрой предмет». Все данные защищены и передаются через защищенный канал.</small>
       <a href="mailto:help@zaprosto.study">help@zaprosto.study</a>
     </div>
-  </div>
+  </footer>
+
+  <dialog class="order-modal" data-order-modal>
+    <form method="dialog" class="order-form" data-order-form novalidate>
+      <header class="order-form__header">
+        <h2>Оформление заказа</h2>
+        <button class="modal-close" type="button" data-close-modal aria-label="Закрыть окно">×</button>
+      </header>
+      <div class="order-form__body">
+        <label class="form-field">
+          <span>Имя</span>
+          <input name="firstName" type="text" required autocomplete="given-name" placeholder="Иван">
+        </label>
+        <label class="form-field">
+          <span>Фамилия</span>
+          <input name="lastName" type="text" required autocomplete="family-name" placeholder="Иванов">
+        </label>
+        <label class="form-field">
+          <span>Адрес доставки</span>
+          <textarea name="address" rows="3" required placeholder="Город, улица, дом"></textarea>
+        </label>
+        <label class="form-field">
+          <span>Контактный телефон</span>
+          <input name="phone" type="tel" required autocomplete="tel" placeholder="+7 900 000-00-00">
+        </label>
+      </div>
+      <footer class="order-form__footer">
+        <button class="btn btn--primary btn--wide" type="submit">Создать заказ</button>
+        <p class="order-success" data-order-success hidden>Заказ создан!</p>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>
 
